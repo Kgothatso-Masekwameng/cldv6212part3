@@ -1,0 +1,149 @@
+﻿@model ABCRetailers.Models.ViewModels.HomeViewModel
+@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<!-- HEADER -->
+<div class="d-flex align-items-center mb-4">
+    <i class="bi bi-speedometer2 fs-2 me-3" style="color:#0dcaf0;"></i>
+    <h1 class="h3 fw-bold text-white mb-0">Admin Dashboard</h1>
+</div>
+
+<!-- DASHBOARD CARDS -->
+<div class="row g-4 mb-5">
+
+    <!-- Products -->
+    <div class="col-xl-3 col-md-6">
+        <div class="card text-white p-0"
+             style="background: rgba(30,30,35,0.55);
+                    backdrop-filter: blur(8px);
+                    border-radius: 18px;
+                    border: 1px solid rgba(255,255,255,0.05);
+                    transition: 0.3s;">
+            <div class="card-body text-center py-4">
+                <i class="bi bi-box-seam fs-1 mb-3" style="color:#0dcaf0;"></i>
+                <h3 class="fw-bold text-white">@Model.ProductCount</h3>
+                <p class="text-muted mb-3">Total Products</p>
+                <a asp-controller="Product" asp-action="Index"
+                   class="btn btn-outline-light btn-sm px-4 rounded-pill">
+                    Manage
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Customers -->
+    <div class="col-xl-3 col-md-6">
+        <div class="card text-white p-0"
+             style="background: rgba(30,30,35,0.55);
+                    backdrop-filter: blur(8px);
+                    border-radius: 18px;
+                    border: 1px solid rgba(255,255,255,0.05);
+                    transition: 0.3s;">
+            <div class="card-body text-center py-4">
+                <i class="bi bi-people fs-1 mb-3" style="color:#20c997;"></i>
+                <h3 class="fw-bold text-white">@Model.CustomerCount</h3>
+                <p class="text-muted mb-3">Total Customers</p>
+                <a asp-controller="Customer" asp-action="Index"
+                   class="btn btn-outline-light btn-sm px-4 rounded-pill">
+                    Manage
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Orders -->
+    <div class="col-xl-3 col-md-6">
+        <div class="card text-white p-0"
+             style="background: rgba(30,30,35,0.55);
+                    backdrop-filter: blur(8px);
+                    border-radius: 18px;
+                    border: 1px solid rgba(255,255,255,0.05);
+                    transition: 0.3s;">
+            <div class="card-body text-center py-4">
+                <i class="bi bi-cart-check fs-1 mb-3" style="color:#0dcaf0;"></i>
+                <h3 class="fw-bold text-white">@Model.OrderCount</h3>
+                <p class="text-muted mb-3">Total Orders</p>
+                <a asp-controller="Order" asp-action="Manage"
+                   class="btn btn-outline-light btn-sm px-4 rounded-pill">
+                    Manage
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Uploads -->
+    <div class="col-xl-3 col-md-6">
+        <div class="card text-white p-0"
+             style="background: rgba(30,30,35,0.55);
+                    backdrop-filter: blur(8px);
+                    border-radius: 18px;
+                    border: 1px solid rgba(255,255,255,0.05);
+                    transition: 0.3s;">
+            <div class="card-body text-center py-4">
+                <i class="bi bi-cloud-upload fs-1 mb-3" style="color:#ffc107;"></i>
+                <h3 class="fw-bold text-white">Uploads</h3>
+                <p class="text-muted mb-3">File Management</p>
+                <a asp-controller="Upload" asp-action="Index"
+                   class="btn btn-outline-light btn-sm px-4 rounded-pill">
+                    Manage
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- QUICK ACTIONS -->
+<div class="card border-0"
+     style="background: rgba(30,30,35,0.7);
+            border-radius: 16px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.08);">
+
+    <div class="card-header border-0 pb-0"
+         style="background: transparent;">
+        <h4 class="h5 fw-bold text-white mb-0">
+            <i class="bi bi-list-task me-2" style="color:#0dcaf0;"></i>
+            Quick Actions
+        </h4>
+    </div>
+
+    <div class="card-body">
+        <div class="row g-3">
+
+            <!-- Add Product -->
+            <div class="col-md-4">
+                <a asp-controller="Product" asp-action="Create"
+                   class="btn w-100 py-2"
+                   style="border-radius: 12px;
+                          background: #0d6efd;
+                          color: white;">
+                    <i class="bi bi-plus-circle me-2"></i>Add Product
+                </a>
+            </div>
+
+            <!-- Create Order -->
+            <div class="col-md-4">
+                <a asp-controller="Order" asp-action="Create"
+                   class="btn w-100 py-2"
+                   style="border-radius: 12px;
+                          background: #198754;
+                          color: white;">
+                    <i class="bi bi-plus-circle me-2"></i>Create Order
+                </a>
+            </div>
+
+            <!-- Manage Orders -->
+            <div class="col-md-4">
+                <a asp-controller="Order" asp-action="Manage"
+                   class="btn w-100 py-2"
+                   style="border-radius: 12px;
+                          background: #0dcaf0;
+                          color: #000;">
+                    <i class="bi bi-gear me-2"></i>Manage Orders
+                </a>
+            </div>
+
+        </div>
+    </div>
+</div>
